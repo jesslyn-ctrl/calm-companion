@@ -89,6 +89,7 @@ It sends each different built-in sentence once to `gemini-decision-2`, with thes
 - Print and Listen stay off without the check or with an empty page.
 - Text is escaped before printing.
 - The checking script, with pretend replies: flags, failed requests and a missing key are all reported, and the key never appears in the output.
+
 ## Try on a real device
 
 - Print, fold and staple one book from start to finish.
