@@ -24,7 +24,7 @@ beforeEach(() => {
 });
 afterEach(() => jest.restoreAllMocks());
 
-const show = () => render(<CardsScreen store={store} />);
+const show = () => render(<CardsScreen store={store} calm={{ startedAt: null, draft: null }} onCalm={() => {}} onTags={() => {}} />);
 const tap = (name) => fireEvent.press(screen.getByRole('button', { name }));
 
 test.each([

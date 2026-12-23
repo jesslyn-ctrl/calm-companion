@@ -1,6 +1,6 @@
 # 0009. Draw book pictures from a fixed set
 
-**Status:** Proposed. The current design uses it
+**Status:** Proposed. The app uses it
 **Date:** 2026-12-23
 
 ## The situation

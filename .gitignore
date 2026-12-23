@@ -23,5 +23,8 @@ npm-debug.*
 *.wav
 *.mp3
 *.m4a
+# Made by scripts/make-sounds.mjs, not recorded.
+!/assets/calm.wav
+!/assets/page.wav
 # Working copies made by Claude Code.
 /.claude/worktrees/

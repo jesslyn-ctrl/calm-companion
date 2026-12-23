@@ -1,6 +1,6 @@
 # 0014. Take an episode's length from the calm timer
 
-**Status:** Proposed. The current design uses it
+**Status:** Proposed. The app uses it
 **Date:** 2026-12-23
 
 ## The situation

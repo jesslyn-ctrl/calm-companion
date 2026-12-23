@@ -47,3 +47,50 @@ test('tries to open again after it failed', async () => {
   await expect(store.saveCard('water')).rejects.toThrow('locked');
   await expect(store.saveCard('water')).resolves.toMatchObject({ card: 'water' });
 });
+
+test('saves calm sound and episodes, and lists the newest first', async () => {
+  const store = make(openReal);
+  await store.saveSound(true);
+  clock += 1000;
+  await store.saveEpisode({ endedAt: clock, durationSec: 252, intensity: 2, helped: ['water'], note: '  ' });
+  const events = await store.listRecent();
+  expect(events.map((e) => e.type)).toEqual(['episode_resolved', 'calm_audio']);
+  expect(events[0]).toEqual({ id: 'evt_2', timestamp: '2026-12-23T18:02:01.000+07:00', source: 'caregiver', type: 'episode_resolved', intensity: 2, duration_sec: 252, what_helped: ['water'] });
+});
+
+test('an episode without a length or with a note is saved as it is', async () => {
+  const store = make(openReal);
+  await store.saveEpisode({ endedAt: clock, durationSec: null, intensity: 1, helped: [], note: ' made up ' });
+  const [event] = await store.listRecent();
+  expect(event.note).toBe('made up');
+  expect(event).not.toHaveProperty('duration_sec');
+});
+
+test('recent limits the events but always knows about their mistakes', async () => {
+  const store = make(openReal);
+  const old = await store.saveCard('water');
+  clock += 1000;
+  await store.saveCard('snack');
+  clock += 1000;
+  await store.setCancelled(old.id, true);
+  expect((await store.listRecent(1)).filter((e) => e.type !== 'correction')).toHaveLength(1);
+  const all = await store.listRecent(2);
+  expect(all.some((e) => e.type === 'correction' && e.target === old.id)).toBe(true);
+});
+
+test('remembers settings', async () => {
+  const store = make(openReal);
+  expect(await store.getSetting('book')).toBeNull();
+  await store.setSetting('book', { a: 1 });
+  await store.setSetting('book', { a: 2 });
+  expect(await store.getSetting('book')).toEqual({ a: 2 });
+});
+
+test('lists the last days for the summary', async () => {
+  const store = make(openReal);
+  await store.saveCard('water');
+  clock += 8 * 86400000;
+  await store.saveCard('snack');
+  expect((await store.listDays(7)).map((e) => e.card)).toEqual(['snack']);
+  expect((await store.listDays(30)).map((e) => e.card)).toEqual(['water', 'snack']);
+});

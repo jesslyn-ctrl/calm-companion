@@ -1,4 +1,4 @@
-import { describeTime, localTimestamp } from '../src/calc/time';
+import { clockText, describeTime, lengthText, localTimestamp } from '../src/calc/time';
 
 const date = new Date('2026-12-23T11:15:07.250Z');
 
@@ -23,4 +23,18 @@ test('shows only the time for today, and the day for anything older', () => {
   const now = '2026-12-23T20:00:00.000+07:00';
   expect(describeTime('2026-12-23T18:02:00.000+07:00', now)).toBe('18:02');
   expect(describeTime('2026-12-22T18:02:00.000+07:00', now)).toBe('22 Dec, 18:02');
+});
+
+test('writes the calm timer', () => {
+  expect(clockText(0)).toBe('00:00');
+  expect(clockText(252)).toBe('04:12');
+  expect(clockText(3725)).toBe('1:02:05');
+  expect(clockText(-3)).toBe('00:00');
+});
+
+test('writes a length in words', () => {
+  expect(lengthText(40)).toBe('40 sec');
+  expect(lengthText(252)).toBe('4 min 12 sec');
+  expect(lengthText(300)).toBe('5 min');
+  expect(lengthText(3725)).toBe('1 h 2 min');
 });

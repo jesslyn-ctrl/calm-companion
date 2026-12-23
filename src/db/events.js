@@ -31,3 +31,13 @@ export async function lastCard(db) {
   const kept = applyCorrections([event, ...(await correctionsOf(db, event.id))]);
   return { event, cancelled: kept.length === 0 };
 }
+
+// Newest first, followed by every correction, so a mistake is never shown as counted.
+export async function listRecent(db, limit = 50) {
+  const rows = await db.getAllAsync(
+    "SELECT body FROM events WHERE type IN ('card_request', 'calm_audio', 'episode_resolved') ORDER BY utc_ms DESC, rowid DESC LIMIT ?",
+    limit,
+  );
+  const corrections = await db.getAllAsync("SELECT body FROM events WHERE type = 'correction'");
+  return [...rows, ...corrections].map(read);
+}
