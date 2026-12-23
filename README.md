@@ -2,7 +2,7 @@
 
 An iPhone, iPad and Android app for a household that supports an autistic person. They hand over a printed card, a caregiver taps the matching button, and over time the app shows possible triggers and what seemed to help.
 
-**Status: starter version.** The app shows the six cards, but nothing is saved yet. See [the tasks](docs/TASKS.md) for what comes next.
+**Status: early version.** Tapping one of the six cards saves it on the device, and a wrong tap can be marked as a mistake. Calm mode, the summary and story books are not built yet. See [the tasks](docs/TASKS.md) for what comes next.
 
 ## Try it on a phone or tablet
 

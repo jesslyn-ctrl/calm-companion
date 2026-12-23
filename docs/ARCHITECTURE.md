@@ -43,9 +43,9 @@ A screen never imports a native library directly. A calculation never reads the 
 
 `src/event.js` decides what an event may contain. Every event is checked before it is saved and again when it is imported.
 
-Today it has `card_request`, `calm_audio`, `episode_resolved` and `distress_sound`. Two types must be added:
+It has `card_request`, `correction`, `calm_audio`, `episode_resolved` and `distress_sound`. `sound_review` must still be added. The two that point to another event:
 
-| New type | Fields besides id, time and source | Used by |
+| Type | Fields besides id, time and source | Used by |
 |---|---|---|
 | `correction` | `target` (event id), `cancelled` (true or false) | [Recent and corrections](specs/04-recent-and-corrections.md) |
 | `sound_review` | `target`, `verdict` (`yes`, `no`, `unsure`), `kept_before` (sounds the caregiver kept) | [Heard at home](specs/16-heard-at-home.md) |
@@ -55,6 +55,7 @@ Rules:
 - For the same `target`, the newest correction or review wins. If two have the same time, the larger id wins, so every device agrees.
 - `timestamp` is the moment something happened, with its time zone offset. For `episode_resolved` it is the **end**. The start is the end minus `duration_sec`.
 - "Evening" and "day" mean the clock time where the event was saved, taken from its own offset.
+- A correction is always saved at least one millisecond after the one before it, so the newest choice wins even if the clock moved back.
 - An unknown type found during import is refused with a clear message, not dropped silently.
 
 ## Database

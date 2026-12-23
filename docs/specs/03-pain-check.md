@@ -1,6 +1,6 @@
 # 03. Pain check
 
-**Status:** Designed
+**Status:** Built. Not tried on a device yet
 **Needs first:** 01 and 02
 
 ## Why

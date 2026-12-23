@@ -13,6 +13,8 @@ export const helped = ['quiet_room', 'water', 'snack', 'headphones', 'wait_it_ou
 
 export const Event = z.discriminatedUnion('type', [
   z.strictObject({ ...caregiver, type: z.literal('card_request'), card: z.enum(cards.map((c) => c.id)) }),
+  // Marks another event as a mistake, or restores it. Nothing is erased.
+  z.strictObject({ ...caregiver, type: z.literal('correction'), target: base.id, cancelled: z.boolean() }),
   // Lets the sound listener ignore the calm audio it would otherwise hear.
   z.strictObject({ ...caregiver, type: z.literal('calm_audio'), playing: z.boolean() }),
   z.strictObject({

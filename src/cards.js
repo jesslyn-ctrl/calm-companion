@@ -1,11 +1,11 @@
-// The order and colours match the printed cards. Keep both the same.
-const dark = '#1f2a33';
-const light = '#ffffff';
+// The order, words and colours match the printed cards. Keep both the same.
 export const cards = [
-  { id: 'break', label: 'Break / Quiet', color: '#1f5fa8', ink: light },
-  { id: 'water', label: 'Water', color: '#a9dcf5', ink: dark },
-  { id: 'snack', label: 'Hungry / Snack', color: '#2a7a3f', ink: light },
-  { id: 'too_loud', label: 'Too Loud', color: '#f3a33c', ink: dark },
-  { id: 'hurt', label: 'Hurt / Uncomfortable', color: '#b92f2f', ink: light },
-  { id: 'help', label: 'Help / Hug', color: '#6f3fa0', ink: light },
+  { id: 'break', label: 'Break / Quiet', color: '#a9c0ee', ink: '#1f3568' },
+  { id: 'water', label: 'Water', color: '#c6ecf2', ink: '#164a55' },
+  { id: 'snack', label: 'Hungry / Snack', color: '#c3e3bd', ink: '#22492a' },
+  { id: 'too_loud', label: 'Too Loud', color: '#ffd8a3', ink: '#5f3a08' },
+  { id: 'hurt', label: 'Hurt / Uncomfortable', color: '#f7b9b5', ink: '#6e1f22' },
+  { id: 'help', label: 'Help / Hug', color: '#d9c5ef', ink: '#472a6b' },
 ];
+
+export const cardById = Object.fromEntries(cards.map((card) => [card.id, card]));
