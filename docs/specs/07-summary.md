@@ -1,6 +1,6 @@
 # 07. Summary and demo data
 
-**Status:** Designed
+**Status:** Built. Not tried on a device yet
 **Needs first:** 04 and 06
 
 ## Why
@@ -30,7 +30,7 @@ Counts show what is happening without AI, internet or guesswork.
 
 Reads events, saves nothing. Cancelled events are left out.
 
-**Demo mode** uses a separate database file with four weeks of made-up events. Every screen says "Demo data" while it is on.
+**The example** ("See an example") shows four weeks of made-up events from `src/exampleEvents.js`. They stay in memory and are never saved, and the screen says "Example with made-up data".
 
 ## When something goes wrong
 
@@ -47,14 +47,14 @@ Reads events, saves nothing. Cancelled events are left out.
 1. Write each calculation in `src/calc/summary.js`, with tests first.
 2. Write the demo events by hand or from a fixed seed, so results never change.
 3. Build the screen: one column on a phone, two on a tablet.
-4. Add demo mode in its own database file.
+4. Add the example, kept in memory only.
 
 ## Tests
 
 - Exact expected numbers from a small hand-made set.
 - Times on the edges: 04:59, 05:00, 16:59, 17:00, 20:59, 21:00.
 - Medians of odd, even, one and no values.
-- Demo events never appear in the real database, or the other way round.
+- Looking at the example saves nothing.
 - Charts have a text version for screen readers.
 
 ## Try on a real device

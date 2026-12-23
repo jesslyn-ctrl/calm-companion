@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { AccessibilityInfo, Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { CardPicture } from '../CardPicture';
+import { CardPicture } from '../Picture';
 import { cardById } from '../cards';
 import { colors, fonts } from '../theme';
 

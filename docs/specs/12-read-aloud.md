@@ -1,6 +1,6 @@
 # 12. Read a book aloud
 
-**Status:** Designed. The prototype uses the browser's voice
+**Status:** Built. Not tried on a device yet
 **Needs first:** 11
 
 ## Why

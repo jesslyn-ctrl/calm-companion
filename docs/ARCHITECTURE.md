@@ -60,7 +60,7 @@ Rules:
 
 ## Database
 
-One SQLite file. Demo data lives in a **separate file**, so it can never mix with real events.
+One SQLite file. The made-up example in Summary is kept in memory and never saved.
 
 ```sql
 CREATE TABLE events (
@@ -75,7 +75,7 @@ CREATE INDEX events_time ON events (utc_ms);
 
 CREATE TABLE settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);
 
-CREATE TABLE books (                -- added with story books
+CREATE TABLE books (                -- not yet: only the last book is kept, in settings
   id         TEXT PRIMARY KEY,
   plan       TEXT NOT NULL,         -- 'dentist', 'haircut', ...
   pages      TEXT NOT NULL,         -- JSON

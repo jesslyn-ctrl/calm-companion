@@ -35,7 +35,7 @@ Read AGENTS.md, docs/PLAN.md, docs/ARCHITECTURE.md, docs/VISUAL_DESIGN.md, docs/
 ```
 
 ## 4. Recent and corrections
-**Partly done:** "That was a mistake" and the `correction` event work. The Recent screen is left.
+**Done.**
 **Workflow:** Mobile (Mei)
 
 ```text
@@ -43,6 +43,7 @@ Read AGENTS.md, docs/PLAN.md, docs/ARCHITECTURE.md, docs/VISUAL_DESIGN.md, docs/
 ```
 
 ## 5. Calm mode and episode tags
+**Done.** Try the sound on a real phone and speaker. Adding an episode without calm mode is still open.
 **Before you start:** accept or change [decision 0014](adr/0014-episode-length.md), and decide how to add an episode without calm mode.
 **Workflow:** Mobile (Mei)
 
@@ -51,6 +52,7 @@ Read AGENTS.md, docs/PLAN.md, docs/ARCHITECTURE.md, docs/VISUAL_DESIGN.md, docs/
 ```
 
 ## 6. Summary and demo data
+**Done.**
 **Workflow:** Mobile (Mei)
 
 ```text
@@ -79,6 +81,7 @@ Read AGENTS.md, docs/PLAN.md, docs/ARCHITECTURE.md, docs/VISUAL_DESIGN.md, docs/
 ```
 
 ## 10. Story books
+**Done, without AI.** Someone who knows the person should still review the sentences.
 **Before you start:** accept or change [decision 0009](adr/0009-fixed-pictures.md), and ask someone who knows the person, such as a therapist or teacher, to review the sample books.
 **Workflow:** Mobile (Mei)
 
@@ -95,6 +98,7 @@ Read AGENTS.md, docs/adr/0015-check-books-with-a-decision-model.md and "Checking
 ```
 
 ## 11. Read a book aloud
+**Done**, with the phone's own voice.
 **Workflow:** Mobile (Mei)
 
 ```text

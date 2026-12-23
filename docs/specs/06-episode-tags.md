@@ -1,6 +1,6 @@
 # 06. Episode tags
 
-**Status:** Designed
+**Status:** Built. Not tried on a device yet
 **Needs first:** 05
 
 ## Why
@@ -21,6 +21,8 @@ A few taps after an episode are what make the summary and report possible. It ha
 - "What helped" may be empty.
 - The length comes from the calm timer ([ADR 0014](../adr/0014-episode-length.md)).
 - Notes are at most 280 characters.
+- "Don't save this" throws an accidental calm mode away.
+- If another episode ends first, the older one is saved if its strength was chosen, and dropped if not.
 - Leaving without saving keeps the choices, so they can be finished later.
 
 ## Data

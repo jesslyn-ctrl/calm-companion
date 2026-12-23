@@ -1,6 +1,6 @@
 # 04. Recent and corrections
 
-**Status:** Started. Corrections and "That was a mistake" work. The Recent screen is not built
+**Status:** Built. Not tried on a device yet
 **Needs first:** 02
 
 ## Why

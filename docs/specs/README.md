@@ -8,13 +8,13 @@ One file for each feature. Every spec has the same parts: why, what the caregive
 
 | Spec | Status | Needs first |
 |---|---|---|
-| [01. Cards](01-cards.md) | Built, except the calm mode button and the tabs. Not tried on a device yet | Nothing |
+| [01. Cards](01-cards.md) | Built. On a wide tablet, calm mode is not beside the cards yet | Nothing |
 | [02. Saving events](02-saving-events.md) | Built. Not tried on a device yet | Nothing |
 | [03. Pain check](03-pain-check.md) | Built. Not tried on a device yet | 01 and 02 |
-| [04. Recent and corrections](04-recent-and-corrections.md) | Started. Only "That was a mistake" works | 02 |
-| [05. Calm mode](05-calm-mode.md) | Designed | 02 |
-| [06. Episode tags](06-episode-tags.md) | Designed | 05 |
-| [07. Summary and demo data](07-summary.md) | Designed | 04 and 06 |
+| [04. Recent and corrections](04-recent-and-corrections.md) | Built. Not tried on a device yet | 02 |
+| [05. Calm mode](05-calm-mode.md) | Built. Not tried on a device yet | 02 |
+| [06. Episode tags](06-episode-tags.md) | Built. Not tried on a device yet | 05 |
+| [07. Summary and demo data](07-summary.md) | Built. Not tried on a device yet | 04 and 06 |
 
 ## Looking after the data
 
@@ -28,8 +28,8 @@ One file for each feature. Every spec has the same parts: why, what the caregive
 | Spec | Status | Needs first |
 |---|---|---|
 | [10. Printed cards](10-printed-cards.md) | Designed. The A4 sheet is in the design canvas | 01 |
-| [11. Story books](11-story-books.md) | Designed | 01 and 10. AI drafts also need 13 |
-| [12. Read a book aloud](12-read-aloud.md) | Designed. The prototype uses the browser's voice | 11 |
+| [11. Story books](11-story-books.md) | Built with ready-made sentences and printing. No AI drafts. Not tried on a device or a printer yet | 01 and 10. AI drafts also need 13 |
+| [12. Read a book aloud](12-read-aloud.md) | Built. Not tried on a device yet | 11 |
 
 ## AI
 

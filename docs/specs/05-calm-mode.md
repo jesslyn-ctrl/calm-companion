@@ -1,6 +1,6 @@
 # 05. Calm mode
 
-**Status:** Designed
+**Status:** Built. Not tried on a device yet
 **Needs first:** 02
 
 ## Why
@@ -27,6 +27,12 @@ Soft, steady noise and a visible timer help the caregiver stay calm and know how
 ## Data
 
 `calm_audio` with `playing`. The start time is kept in `settings` until the episode ends.
+
+## How it is built
+
+- `src/calm.js` holds calm mode for the whole app. `src/ports/sound.js` plays the file.
+- `scripts/make-sounds.mjs` makes `assets/calm.wav` and `assets/page.wav`. They are not recordings.
+- **Known limit:** on Android the system may stop the sound after about 3 minutes with the screen locked or another app open. Fixing it needs lock screen controls, which must be tried in an installed app.
 
 ## When something goes wrong
 

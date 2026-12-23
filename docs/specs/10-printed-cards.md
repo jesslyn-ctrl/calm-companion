@@ -51,4 +51,4 @@ Saves nothing.
 
 ## Still to decide
 
-- `expo-print` turns HTML into a printed page. `AGENTS.md` forbids web views in the app. *Suggested: allow HTML only for making the printed page, never for a screen.*
+- `expo-print` turns HTML into a printed page. `AGENTS.md` forbids web views in the app. *Suggested: allow HTML only for making the printed page, never for a screen.* Story books already print this way.

@@ -1,13 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { describeTime } from '../calc/time';
-import { CardPicture } from '../CardPicture';
+import { clockText, describeTime } from '../calc/time';
+import { CardPicture } from '../Picture';
 import { cardById, cards } from '../cards';
 import { colors, fonts } from '../theme';
+import { Link, useNow } from '../ui';
 import { PainCheck } from './PainCheck';
 
 const doubleTapMs = 1200;
+const tickMs = 1500;
 const say = (message) => AccessibilityInfo.announceForAccessibility(message);
 
 // Two columns on an upright phone or a narrow split screen, three when there is room.
@@ -17,12 +19,14 @@ function columnsFor(width, largeText) {
   return largeText ? columns - 1 : columns;
 }
 
-export function CardsScreen({ store }) {
+export function CardsScreen({ store, calm, onCalm, onTags }) {
   const { width, height, fontScale } = useWindowDimensions();
   const [last, setLast] = useState(null); // { event, cancelled }
   const [loaded, setLoaded] = useState(false);
   const [problem, setProblem] = useState(null); // { text, canReopen }
   const [painCheck, setPainCheck] = useState(null); // { saved }
+  const [justSaved, setJustSaved] = useState(null); // The card that shows its tick.
+  const tickTimer = useRef();
   const lastTap = useRef({});
   const hurtButton = useRef(null);
 
@@ -37,6 +41,7 @@ export function CardsScreen({ store }) {
     }
   }, [store]);
   useEffect(() => { load(); }, [load]);
+  useEffect(() => () => clearTimeout(tickTimer.current), []);
 
   async function tap(card) {
     const time = Date.now();
@@ -50,6 +55,9 @@ export function CardsScreen({ store }) {
       setLast({ event, cancelled: false });
       setProblem(null);
       setLoaded(true);
+      setJustSaved(card.id);
+      clearTimeout(tickTimer.current);
+      tickTimer.current = setTimeout(() => setJustSaved(null), tickMs);
       say(`${card.label} saved`);
     } catch {
       if (lastTap.current === thisTap) lastTap.current = {}; // Trying again must work at once.
@@ -89,7 +97,7 @@ export function CardsScreen({ store }) {
   const lastCard = <LastCard last={last} loaded={loaded} now={store.now()} onChange={setCancelled} />;
 
   return (
-    <SafeAreaView style={styles.screen}>
+    <SafeAreaView edges={['top', 'left', 'right']} style={styles.screen}>
       <ScrollView testID="scroll" contentContainerStyle={styles.content}>
         <View>
           <Text accessibilityRole="header" style={styles.title}>Which card?</Text>
@@ -104,10 +112,20 @@ export function CardsScreen({ store }) {
                 accessibilityRole="button"
                 accessibilityLabel={card.label}
                 onPress={() => { tap(card); }}
-                style={({ pressed }) => [styles.card, { backgroundColor: card.color, borderColor: pressed ? card.ink : card.color }]}
+                style={({ pressed }) => [styles.card, { backgroundColor: justSaved === card.id ? card.ink : card.color, borderColor: pressed ? card.ink : card.color }]}
               >
-                <CardPicture card={card} size={pictureSize} />
-                <Text style={[styles.label, roomy && styles.largeLabel, { color: card.ink }]}>{card.label}</Text>
+                {justSaved === card.id ? (
+                  // Screen readers already hear that it was saved.
+                  <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={[styles.tick, { minHeight: pictureSize }]}>
+                    <Text maxFontSizeMultiplier={1.2} style={[styles.tickMark, { color: card.color }]}>✓</Text>
+                    <Text style={[styles.label, roomy && styles.largeLabel, { color: card.color }]}>Saved</Text>
+                  </View>
+                ) : (
+                  <>
+                    <CardPicture card={card} size={pictureSize} />
+                    <Text style={[styles.label, roomy && styles.largeLabel, { color: card.ink }]}>{card.label}</Text>
+                  </>
+                )}
               </Pressable>
             ))}
           </View>
@@ -123,6 +141,8 @@ export function CardsScreen({ store }) {
           </View>
         ) : null}
         {largeText ? null : lastCard}
+        {calm.draft ? <Link label="Finish the last episode" onPress={onTags} /> : null}
+        <CalmButton startedAt={calm.startedAt} onPress={onCalm} />
       </View>
       {painCheck ? <PainCheck saved={painCheck.saved} onClose={closePainCheck} /> : null}
     </SafeAreaView>
@@ -146,10 +166,15 @@ function LastCard({ last, loaded, now, onChange }) {
   );
 }
 
-function Link({ label, accessibilityLabel = label, onPress, color = colors.link }) {
+function CalmButton({ startedAt, onPress }) {
+  const now = useNow(startedAt !== null);
+  const on = startedAt !== null;
+  const label = on ? 'Calm mode is on' : 'Start calm mode';
+  const hint = on ? clockText((now - startedAt) / 1000) : 'Soft sound, timer';
   return (
-    <Pressable accessibilityRole="button" accessibilityLabel={accessibilityLabel} onPress={onPress} style={styles.link}>
-      <Text style={[styles.linkText, { color }]}>{label}</Text>
+    <Pressable accessibilityRole="button" accessibilityLabel={on ? `${label}, ${hint}` : label} onPress={onPress} style={({ pressed }) => [styles.calm, pressed && styles.calmPressed]}>
+      <Text style={styles.calmLabel}>{label}</Text>
+      <Text style={styles.calmHint}>{hint}</Text>
     </Pressable>
   );
 }
@@ -171,6 +196,10 @@ const styles = StyleSheet.create({
   lastText: { flexShrink: 1, fontFamily: fonts.regular, fontSize: 16, color: colors.text },
   lastLabel: { fontFamily: fonts.bold },
   crossed: { textDecorationLine: 'line-through' },
-  link: { minHeight: 48, justifyContent: 'center' },
-  linkText: { fontFamily: fonts.bold, fontSize: 16, textDecorationLine: 'underline' },
+  tick: { alignItems: 'center', justifyContent: 'center' },
+  tickMark: { fontFamily: fonts.bold, fontSize: 52, lineHeight: 58 },
+  calm: { minHeight: 60, marginBottom: 6, paddingHorizontal: 18, paddingVertical: 8, borderWidth: 2, borderColor: colors.calm, borderRadius: 10, flexDirection: 'row', flexWrap: 'wrap', columnGap: 12, alignItems: 'center', alignContent: 'center', justifyContent: 'space-between', backgroundColor: colors.calm },
+  calmPressed: { borderColor: colors.calmText },
+  calmLabel: { fontFamily: fonts.bold, fontSize: 20, color: colors.calmText },
+  calmHint: { fontFamily: fonts.regular, fontSize: 16, color: colors.calmQuiet },
 });

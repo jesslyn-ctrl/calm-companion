@@ -1,6 +1,6 @@
 # 11. Story books
 
-**Status:** Designed
+**Status:** Built with ready-made sentences and printing. No AI drafts. Not tried on a device or a printer yet
 **Needs first:** 01 and 10. AI drafts also need 13
 
 ## Why
