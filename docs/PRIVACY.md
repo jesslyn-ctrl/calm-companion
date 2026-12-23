@@ -22,6 +22,8 @@ The rules in `AGENTS.md` come first. This page lists exactly what they mean for 
 
 Tags are still about a real person's health. "Tags only" is safer than sending notes, but it is not anonymous. Say so where the report is turned on.
 
+**Checking the built-in books:** only the sentences that ship with the app, sent from the owner's computer. Never a book from a caregiver's device ([ADR 0015](adr/0015-check-books-with-a-decision-model.md)).
+
 ## Rules for the app
 
 - AI features are off until a caregiver turns them on, with a plain explanation of what is sent.

@@ -83,6 +83,14 @@ Read AGENTS.md, docs/PLAN.md, docs/ARCHITECTURE.md, docs/VISUAL_DESIGN.md, docs/
 Read AGENTS.md, docs/PLAN.md, docs/ARCHITECTURE.md, docs/VISUAL_DESIGN.md, docs/specs/11-story-books.md. Build it with the built-in books only. Do not add AI. Follow the build plan and add every test in the spec. Leave out anything listed under "Still to decide" and list it for me. List what must be tried on a real device.
 ```
 
+### Optional: check the book texts
+**Before you start:** read the terms listed in [decision 0007](adr/0007-gemini.md). Kōbo builds and tests the script with pretend replies. You run it yourself with your own key, which you never paste into a brief or a chat.
+**Workflow:** Mobile (Mei)
+
+```text
+Read AGENTS.md, docs/adr/0015-check-books-with-a-decision-model.md and "Checking the built-in books" in docs/specs/11-story-books.md. Build it as scripts/check-books.mjs, outside the app's code, with no new dependency. Read the current Decisions API documentation at https://aistudio.google.com/docs/decisions-api for the request format. Test it with pretend replies only and make no real request. Tell me the command to run it with my own key.
+```
+
 ## 11. Read a book aloud
 **Workflow:** Mobile (Mei)
 

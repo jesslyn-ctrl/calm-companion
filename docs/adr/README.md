@@ -21,6 +21,7 @@ Each record keeps one important choice: the situation, what was decided, what el
 | [0012. Read with the phone's own voice, and an AI voice only by choice](0012-reading-voice.md) | Proposed |
 | [0013. Bring sounds to the phone as a file](0013-listener-to-phone.md) | Proposed |
 | [0014. Take an episode's length from the calm timer](0014-episode-length.md) | Proposed. The current design uses it |
+| [0015. Check the built-in books with a decision model](0015-check-books-with-a-decision-model.md) | Accepted. Google's terms must be checked before the first real run |
 
 ## Adding one
 

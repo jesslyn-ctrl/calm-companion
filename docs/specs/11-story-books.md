@@ -39,6 +39,26 @@ The `books` table. A page is `{ picture, text }`. The starting texts are in [`de
 
 Print with "flip on short edge", stack with sheet 1 at the bottom and its cover facing down, then fold and staple.
 
+## Checking the built-in books
+
+An optional script on the owner's computer, run before the books ship. It is not part of the app ([ADR 0015](../adr/0015-check-books-with-a-decision-model.md)).
+
+It sends each different built-in sentence once to `gemini-decision-2`, with these questions:
+
+| Question | Type | Flag when |
+|---|---|---|
+| Does it promise something that may not happen? | Yes or no | Likely yes |
+| Does it tell the reader how to feel or behave? | Yes or no | Likely yes |
+| Does it hold more than one idea? | Yes or no | Likely yes |
+| Which picture fits best? The fixed set, plus "none of these" | One choice | It is not the picture we use |
+
+- Plain code checks what it can first: length, known picture, 10 pages.
+- "Likely" starts at 0.3, to flag too much rather than too little. Tune it with at least 20 good and 20 bad sentences written for this purpose.
+- The key comes from an environment variable. It is never written to a file, printed or committed.
+- The script reads only the built-in books. It cannot open the app's database or an exported file.
+- The result is a list of flagged sentences for a person to read. The script never changes a sentence.
+- If a request fails, that sentence is listed as "not checked", never as fine.
+
 ## When something goes wrong
 
 - No internet: the built-in book is used, and nothing looks broken.
@@ -54,7 +74,7 @@ Print with "flip on short edge", stack with sheet 1 at the bottom and its cover 
 
 ## Build plan
 
-1. Turn the sample books into `src/books.js` and have them reviewed.
+1. Turn the sample books into `src/books.js` and have them reviewed by a person. The checking script is optional and does not replace this.
 2. Write `bookPages(book)` and `printOrder(pages)` as plain functions.
 3. Draw a page with `react-native-svg` from `design/scenes.json`.
 4. Build the choose, edit and preview screens.
@@ -68,7 +88,7 @@ Print with "flip on short edge", stack with sheet 1 at the bottom and its cover 
 - Editing, removing or changing a picture removes the check.
 - Print and Listen stay off without the check or with an empty page.
 - Text is escaped before printing.
-
+- The checking script, with pretend replies: flags, failed requests and a missing key are all reported, and the key never appears in the output.
 ## Try on a real device
 
 - Print, fold and staple one book from start to finish.
