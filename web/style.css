@@ -1,0 +1,14 @@
+:root { font-family: system-ui, sans-serif; color: #1f2a33; background: #f4f6f7; }
+body { margin: 0; }
+main { max-width: 30rem; margin: 0 auto; padding: 1.25rem; }
+h1 { font-size: 1.4rem; }
+#cards { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+button { min-height: 6rem; padding: .5rem; border: 0; border-radius: 1rem; font: 600 1.1rem system-ui, sans-serif; color: #fff; }
+button:focus-visible { outline: 3px solid #1f2a33; outline-offset: 3px; }
+/* The same colours as the printed cards. */
+[data-card=break] { background: #1f5fa8; }
+[data-card=water] { background: #a9dcf5; color: #1f2a33; }
+[data-card=snack] { background: #2a7a3f; }
+[data-card=too_loud] { background: #f3a33c; color: #1f2a33; }
+[data-card=hurt] { background: #b92f2f; }
+[data-card=help] { background: #6f3fa0; }

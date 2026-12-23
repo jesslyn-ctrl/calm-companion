@@ -1,0 +1,11 @@
+node_modules/
+.env
+.DS_Store
+# Real family data never enters Git. Only the made-up demo file may.
+data/*
+!data/.gitkeep
+!data/synthetic_demo.jsonl
+# No recordings, ever.
+*.wav
+*.mp3
+*.m4a
