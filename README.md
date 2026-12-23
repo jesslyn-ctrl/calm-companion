@@ -35,3 +35,7 @@ npm run check   # bundles the iOS and Android apps
 - Notes are never sent to an AI model.
 
 This is not a medical device. It does not diagnose, and it does not replace advice from a doctor or therapist.
+
+## License
+
+[MIT](LICENSE)
