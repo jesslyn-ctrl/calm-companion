@@ -10,52 +10,100 @@ git merge kobo/BRANCH-NAME
 npm install && npm test && npm run check
 ```
 
-## 1. Check the design
+## 1. Check the documents
 **Workflow:** System design (Haru)
 
 ```text
-Read AGENTS.md and docs/PLAN.md. Write docs/DESIGN.md, at most two pages: the screens and how a caregiver moves between them on phones and tablets; the SQLite tables and how they are upgraded later; how an episode starts and ends; what happens when the app closes during calm mode or an episode; the app lock, export, delete and iPhone backups; and how events from two caregivers could be combined later without duplicates. List any problem you find in the plan and any decision I need to make. Do not change application code.
+Read AGENTS.md and everything in docs/. Look for contradictions, missing cases and anything that cannot work with the installed library versions. Fix clear mistakes in the documents. List every decision I need to make, with your suggestion. Do not change application code.
 ```
 
 ## 2. Save events
 **Workflow:** Mobile (Mei)
 
 ```text
-Read AGENTS.md, docs/PLAN.md and docs/DESIGN.md. Save events with expo-sqlite. Create ids with expo-crypto, check every event with src/event.js before saving, and keep the time zone offset. Connect the six card buttons, with a clear "Saved" or "Not saved, try again" message and protection against accidental double taps. After "Hurt" is tapped, suggest checking for pain or illness. Add a list of recent events, where a mistake can be marked as cancelled without erasing it. Add tests, including a failed save and an upgrade from an older database.
+Read AGENTS.md, docs/PLAN.md, docs/ARCHITECTURE.md, docs/VISUAL_DESIGN.md, docs/specs/02-saving-events.md and docs/specs/01-cards.md. Build the storage and connect the six card buttons, keeping the current look for now. Follow the build plan and add every test in the spec. Leave out anything listed under "Still to decide" and list it for me. List what must be tried on a real device.
 ```
 
-## 3. Calm mode and quick tags
+## 3. New look and pain check
+**Before you start:** if you already use printed cards, plan to replace them when this look goes live.
 **Workflow:** Mobile (Mei)
 
 ```text
-Read AGENTS.md, docs/PLAN.md and docs/DESIGN.md. Add calm mode: start and stop, an elapsed timer that stays correct when the app is in the background, and soft noise with a volume control using expo-audio. Generate the noise file with a small script in the project, make it loop without a click, and include it in the app. Save both start and stop. Add quick tags after an episode: intensity 1 to 3, what helped, and an optional note. It must work with one hand on a small phone, use the extra space on a tablet, support large text and screen readers, and never play sound by itself. Add tests.
+Read AGENTS.md, docs/PLAN.md, docs/ARCHITECTURE.md, docs/VISUAL_DESIGN.md, docs/specs/01-cards.md and docs/specs/03-pain-check.md. Build the new look of the Cards screen and the pain check. Follow the build plan and add every test in the spec. Leave out anything listed under "Still to decide" and list it for me. List what must be tried on a real device.
 ```
 
-## 4. Summary and demo data
+## 4. Recent and corrections
 **Workflow:** Mobile (Mei)
 
 ```text
-Read AGENTS.md, docs/PLAN.md and docs/DESIGN.md. Add a Summary screen for the last 7 or 30 days: counts by card, by time of day and by intensity, what helped with the median length for each intensity, and the number of episodes behind every figure. No AI. Put the calculations in plain functions tested with exact expected numbers. Add a demo mode with four weeks of clearly labelled made-up events that can never mix with real ones. Use one column on a phone and two on a tablet.
+Read AGENTS.md, docs/PLAN.md, docs/ARCHITECTURE.md, docs/VISUAL_DESIGN.md, docs/specs/04-recent-and-corrections.md. Build the Recent screen and "That was a mistake". Follow the build plan and add every test in the spec. Leave out anything listed under "Still to decide" and list it for me. List what must be tried on a real device.
 ```
 
-## 5. Lock, export and delete
+## 5. Calm mode and episode tags
+**Before you start:** accept or change [decision 0014](adr/0014-episode-length.md), and decide how to add an episode without calm mode.
 **Workflow:** Mobile (Mei)
 
 ```text
-Read AGENTS.md, docs/PLAN.md and docs/DESIGN.md. Add an optional app lock with expo-local-authentication that uses Face ID, fingerprint or the device passcode, and hides the content in the app switcher where the system allows it. Add export to a file through the share sheet, with a choice to leave out notes, and import that ignores events already saved and refuses damaged files. Add "Delete everything" with a clear confirmation. Add tests.
+Read AGENTS.md, docs/PLAN.md, docs/ARCHITECTURE.md, docs/VISUAL_DESIGN.md, docs/specs/05-calm-mode.md and docs/specs/06-episode-tags.md. Build calm mode first, then the tags. Follow the build plan and add every test in the spec. Leave out anything listed under "Still to decide" and list it for me. List what must be tried on a real device.
+```
+
+## 6. Summary and demo data
+**Workflow:** Mobile (Mei)
+
+```text
+Read AGENTS.md, docs/PLAN.md, docs/ARCHITECTURE.md, docs/VISUAL_DESIGN.md, docs/specs/07-summary.md. Build the calculations with their tests first, then the screen and the demo mode. Follow the build plan and add every test in the spec. Leave out anything listed under "Still to decide" and list it for me. List what must be tried on a real device.
+```
+
+## 7. Lock, export and delete
+**Before you start:** decide what iPhone backups include ([PRIVACY.md](PRIVACY.md#backups)).
+**Workflow:** Mobile (Mei)
+
+```text
+Read AGENTS.md, docs/PLAN.md, docs/ARCHITECTURE.md, docs/VISUAL_DESIGN.md, docs/specs/08-app-lock.md and docs/specs/09-export-import-delete.md. These screens are not designed, so propose a simple Settings screen in the same style. Follow the build plan and add every test in the spec. Leave out anything listed under "Still to decide" and list it for me. List what must be tried on a real device.
 ```
 
 **The first useful version ends here.**
 
-## 6. Install it on your devices
+## 8. Install it on your devices
 Do this with Claude Code, not Kōbo: it needs your Expo, Apple or Google account. Decide the app's permanent id and icon first. Then try it at home for a week or two before continuing.
 
-## 7. Weekly report
-**Before you start:** choose the AI provider, and ask Haru where the small AI service should run. Write the brief after that decision.
+## 9. Print the cards
+**Before you start:** decide whether HTML may be used for making printed pages. The spec explains why.
+**Workflow:** Mobile (Mei)
 
-## 8. Sound listener
-**Before you start:** decide whether the summary already tells you enough. The listener needs a laptop, Python and the YAMNet model, which Kōbo cannot download yet.
+```text
+Read AGENTS.md, docs/PLAN.md, docs/ARCHITECTURE.md, docs/VISUAL_DESIGN.md, docs/specs/10-printed-cards.md. Build printing of the six cards. Follow the build plan and add every test in the spec. Leave out anything listed under "Still to decide" and list it for me. List what must be tried on a real device.
+```
+
+## 10. Story books
+**Before you start:** accept or change [decision 0009](adr/0009-fixed-pictures.md), and ask someone who knows the person, such as a therapist or teacher, to review the sample books.
+**Workflow:** Mobile (Mei)
+
+```text
+Read AGENTS.md, docs/PLAN.md, docs/ARCHITECTURE.md, docs/VISUAL_DESIGN.md, docs/specs/11-story-books.md. Build it with the built-in books only. Do not add AI. Follow the build plan and add every test in the spec. Leave out anything listed under "Still to decide" and list it for me. List what must be tried on a real device.
+```
+
+## 11. Read a book aloud
+**Workflow:** Mobile (Mei)
+
+```text
+Read AGENTS.md, docs/PLAN.md, docs/ARCHITECTURE.md, docs/VISUAL_DESIGN.md, docs/specs/12-read-aloud.md. Use only the phone's own voice. Do not show "AI voice". Follow the build plan and add every test in the spec. Leave out anything listed under "Still to decide" and list it for me. List what must be tried on a real device.
+```
+
+## 12. Patterns without AI
+**Workflow:** Mobile (Mei)
+
+```text
+Read AGENTS.md, docs/PLAN.md, docs/ARCHITECTURE.md, docs/VISUAL_DESIGN.md, docs/specs/14-weekly-report.md. Build only the counting, the "Not enough yet" version and the screen. Do not connect AI. Follow the build plan and add every test in the spec. Leave out anything listed under "Still to decide" and list it for me. List what must be tried on a real device.
+```
+
+## 13. AI service
+**Before you start:** decide whether you want it at all, because everything above works without it. Then accept or change decisions [0006](adr/0006-ai-through-a-service.md), [0007](adr/0007-gemini.md) and [0012](adr/0012-reading-voice.md). Ask Haru where the service should run. Write the brief from [spec 13](specs/13-ai-service.md) after that.
+
+## 14. Sound listener
+**Before you start:** decide whether the summary already tells you enough. The listener needs a laptop, Python and the YAMNet model, which Kōbo cannot download yet. Then use [spec 15](specs/15-sound-listener.md) and [spec 16](specs/16-heard-at-home.md), and accept or change [decision 0013](adr/0013-listener-to-phone.md).
 
 ## Yours to do
+- Decide the proposed [decision records](adr/README.md).
 - Print, laminate and place the six cards.
 - Try each finished task on a real phone and tablet. Kōbo's agents have no devices.
