@@ -2,7 +2,7 @@
 
 An iPhone, iPad and Android app for a household that supports an autistic person. They hand over a printed card, a caregiver taps the matching button, and over time the app shows possible triggers and what seemed to help.
 
-**Status: starter version.** The app shows the six cards, but nothing is saved yet. See `docs/TASKS.md` for what comes next.
+**Status: starter version.** The app shows the six cards, but nothing is saved yet. See [the tasks](docs/TASKS.md) for what comes next.
 
 ## Try it on a phone or tablet
 
@@ -27,6 +27,12 @@ Use Node 22, 24 or 26. Other versions may work but show a warning.
 npm test
 npm run check   # bundles the iOS and Android apps
 ```
+
+## Documents
+
+- [Plan](docs/PLAN.md), [architecture](docs/ARCHITECTURE.md), [privacy](docs/PRIVACY.md) and [visual design](docs/VISUAL_DESIGN.md)
+- [A spec for each feature](docs/specs/README.md)
+- [Decision records](docs/adr/README.md)
 
 ## Privacy
 

@@ -1,0 +1,277 @@
+{
+  "about": "Made-up sample books. WHO and HELP are replaced by the sentence for the caregiver's choice.",
+  "who": {
+    "Mum": "Mum stays with me.",
+    "Dad": "Dad stays with me.",
+    "Sibling": "My family stays with me.",
+    "Carer": "My carer stays with me."
+  },
+  "help": {
+    "Headphones": {
+      "picture": "headphones",
+      "text": "I can wear my headphones."
+    },
+    "Snack": {
+      "picture": "apple",
+      "text": "I can have a snack."
+    },
+    "A hug": {
+      "picture": "heart",
+      "text": "I can ask for a hug."
+    }
+  },
+  "books": [
+    {
+      "id": "dentist",
+      "label": "Dentist",
+      "title": "Going to the dentist",
+      "cover": "tooth",
+      "pages": [
+        {
+          "picture": "car",
+          "text": "We are going to the dentist."
+        },
+        "WHO",
+        {
+          "picture": "door",
+          "text": "We open the door and go in."
+        },
+        {
+          "picture": "clock",
+          "text": "We sit and wait."
+        },
+        "HELP",
+        {
+          "picture": "sofa",
+          "text": "I sit in the big chair."
+        },
+        {
+          "picture": "bulb",
+          "text": "There is a bright light."
+        },
+        {
+          "picture": "tooth",
+          "text": "The dentist looks at my teeth."
+        },
+        {
+          "picture": "star",
+          "text": "The dentist is finished."
+        },
+        {
+          "picture": "house",
+          "text": "We go home."
+        }
+      ]
+    },
+    {
+      "id": "haircut",
+      "label": "Haircut",
+      "title": "Getting a haircut",
+      "cover": "scissors",
+      "pages": [
+        {
+          "picture": "car",
+          "text": "We are going to get my hair cut."
+        },
+        "WHO",
+        {
+          "picture": "door",
+          "text": "We open the door and go in."
+        },
+        {
+          "picture": "clock",
+          "text": "We sit and wait."
+        },
+        "HELP",
+        {
+          "picture": "sofa",
+          "text": "I sit in the chair."
+        },
+        {
+          "picture": "scissors",
+          "text": "The scissors cut my hair."
+        },
+        {
+          "picture": "clock",
+          "text": "It takes a little while."
+        },
+        {
+          "picture": "star",
+          "text": "My haircut is finished."
+        },
+        {
+          "picture": "house",
+          "text": "We go home."
+        }
+      ]
+    },
+    {
+      "id": "doctor",
+      "label": "Doctor",
+      "title": "Going to the doctor",
+      "cover": "cross",
+      "pages": [
+        {
+          "picture": "car",
+          "text": "We are going to the doctor."
+        },
+        "WHO",
+        {
+          "picture": "door",
+          "text": "We open the door and go in."
+        },
+        {
+          "picture": "clock",
+          "text": "We sit and wait."
+        },
+        "HELP",
+        {
+          "picture": "cross",
+          "text": "The doctor says hello."
+        },
+        {
+          "picture": "cross",
+          "text": "The doctor checks my body."
+        },
+        {
+          "picture": "plaster",
+          "text": "I can show where it hurts."
+        },
+        {
+          "picture": "star",
+          "text": "The doctor is finished."
+        },
+        {
+          "picture": "house",
+          "text": "We go home."
+        }
+      ]
+    },
+    {
+      "id": "visitors",
+      "label": "Visitors",
+      "title": "Visitors are coming",
+      "cover": "people",
+      "pages": [
+        {
+          "picture": "people",
+          "text": "Visitors are coming to our home."
+        },
+        "WHO",
+        {
+          "picture": "door",
+          "text": "They come in the door."
+        },
+        {
+          "picture": "people",
+          "text": "They say hello."
+        },
+        {
+          "picture": "me",
+          "text": "I can wave if I want to."
+        },
+        "HELP",
+        {
+          "picture": "people",
+          "text": "They sit and talk."
+        },
+        {
+          "picture": "sofa",
+          "text": "I can go to my quiet room."
+        },
+        {
+          "picture": "door",
+          "text": "The visitors go home."
+        },
+        {
+          "picture": "house",
+          "text": "Our home is quiet again."
+        }
+      ]
+    },
+    {
+      "id": "place",
+      "label": "New place",
+      "title": "Going somewhere new",
+      "cover": "pin",
+      "pages": [
+        {
+          "picture": "pin",
+          "text": "We are going somewhere new."
+        },
+        "WHO",
+        {
+          "picture": "car",
+          "text": "We go in the car."
+        },
+        {
+          "picture": "clock",
+          "text": "It takes a little while."
+        },
+        {
+          "picture": "pin",
+          "text": "Now we are here."
+        },
+        {
+          "picture": "door",
+          "text": "We open the door and go in."
+        },
+        {
+          "picture": "me",
+          "text": "It looks different to home."
+        },
+        "HELP",
+        {
+          "picture": "sofa",
+          "text": "I can ask for a break."
+        },
+        {
+          "picture": "house",
+          "text": "We go home."
+        }
+      ]
+    },
+    {
+      "id": "power",
+      "label": "Power cut",
+      "title": "When the lights go off",
+      "cover": "bulb",
+      "pages": [
+        {
+          "picture": "bulb",
+          "text": "Sometimes the lights go off."
+        },
+        "WHO",
+        {
+          "picture": "me",
+          "text": "It is dark for a while."
+        },
+        {
+          "picture": "torch",
+          "text": "We use a torch."
+        },
+        {
+          "picture": "sofa",
+          "text": "We sit together."
+        },
+        "HELP",
+        {
+          "picture": "clock",
+          "text": "We wait."
+        },
+        {
+          "picture": "bulb",
+          "text": "The lights come back on."
+        },
+        {
+          "picture": "star",
+          "text": "The power cut is finished."
+        },
+        {
+          "picture": "house",
+          "text": "Our home is the same as before."
+        }
+      ]
+    }
+  ]
+}
