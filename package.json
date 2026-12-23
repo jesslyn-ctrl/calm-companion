@@ -1,20 +1,32 @@
 {
   "name": "calm-companion",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "type": "module",
-  "description": "A local, screen-free helper that logs calming requests and possible distress triggers.",
-  "engines": {
-    "node": ">=22"
-  },
+  "description": "An app for caregivers that logs calming requests and possible distress triggers, on the device.",
+  "main": "index.js",
   "scripts": {
-    "start": "node src/server.js",
-    "dev": "node --watch src/server.js",
-    "test": "node --test"
+    "start": "expo start",
+    "test": "jest",
+    "check": "expo export --platform ios --platform android --output-dir dist"
+  },
+  "jest": {
+    "preset": "jest-expo"
   },
   "dependencies": {
-    "@fastify/static": "^11.0.0",
-    "fastify": "^5.12.10",
-    "zod": "^4.6.7"
+    "expo": "~58.1.5",
+    "expo-audio": "~58.0.12",
+    "expo-crypto": "~58.0.9",
+    "expo-sqlite": "~58.0.20",
+    "expo-status-bar": "~58.0.6",
+    "react": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-safe-area-context": "~5.11.1",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@testing-library/react-native": "^14.1.1",
+    "test-renderer": "^1.3.4",
+    "jest": "~30.5.2",
+    "jest-expo": "~58.0.18"
   }
 }

@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { cards } from './cards.js';
 
-// One line of data/events.jsonl. Lines are only ever added, never edited.
+// One saved event. Events are only ever added, never edited.
 const base = {
   id: z.string().regex(/^evt_[A-Za-z0-9-]+$/),
   timestamp: z.iso.datetime({ offset: true }),
@@ -21,7 +21,7 @@ export const Event = z.discriminatedUnion('type', [
     intensity: z.number().int().min(1).max(3),
     duration_sec: z.number().int().min(0).max(86400).optional(),
     what_helped: z.array(z.enum(helped)).max(helped.length),
-    note: z.string().max(280).optional(), // Stays on this computer.
+    note: z.string().max(280).optional(), // Stays on this device.
   }),
   z.strictObject({
     ...base,

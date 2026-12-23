@@ -1,11 +1,25 @@
 node_modules/
+.expo/
+dist/
+expo-env.d.ts
+# Generated native projects.
+/ios
+/android
+*.jks
+*.p8
+*.p12
+*.key
+*.pem
+*.mobileprovision
 .env
+.env*.local
 .DS_Store
-# Real family data never enters Git. Only the made-up demo file may.
-data/*
-!data/.gitkeep
-!data/synthetic_demo.jsonl
-# No recordings, ever.
+npm-debug.*
+.metro-health-check*
+# Real family data and recordings never enter Git.
+*.db
+*.sqlite
+/exports/
 *.wav
 *.mp3
 *.m4a

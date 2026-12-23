@@ -1,23 +1,37 @@
 # Calm Companion
 
-A local, screen-free helper for a household that supports an autistic person. They hand over a printed card, a caregiver taps the matching button on their own phone, and over time the log shows possible triggers and what seemed to help.
+An iPhone, iPad and Android app for a household that supports an autistic person. They hand over a printed card, a caregiver taps the matching button, and over time the app shows possible triggers and what seemed to help.
 
-**Status: starter version.** The page shows the six cards, but nothing is saved yet. See `docs/TASKS.md` for what comes next.
+**Status: starter version.** The app shows the six cards, but nothing is saved yet. See `docs/TASKS.md` for what comes next.
 
-## Run it
+## Try it on a phone or tablet
+
+1. Install **Expo Go** from the App Store or Google Play.
+2. Connect the device and this computer to the same Wi-Fi.
+3. Run:
 
 ```sh
 npm install
-npm start      # http://127.0.0.1:4310
-npm test
+npm start
 ```
 
-It works only on this computer for now. Phones can connect once the PIN exists.
+4. Scan the QR code with the Camera app (iPhone, iPad) or inside Expo Go (Android).
+
+Expo Go is for trying the app while it is being built. The finished app is installed by itself and does not need this computer.
+
+Use Node 22, 24 or 26. Other versions may work but show a warning.
+
+## Checks
+
+```sh
+npm test
+npm run check   # bundles the iOS and Android apps
+```
 
 ## Privacy
 
-- No audio is ever saved or uploaded.
-- Real events stay in `data/` on this computer and are not added to Git.
+- Events stay on the device. There is no account and no server.
+- The app does not ask for the microphone.
 - Notes are never sent to an AI model.
 
 This is not a medical device. It does not diagnose, and it does not replace advice from a doctor or therapist.
