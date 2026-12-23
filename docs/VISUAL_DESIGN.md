@@ -29,7 +29,7 @@ Text and pictures use a deep shade of the same colour, never pure black or white
 
 Lines are `#dfe3ee`. Edges of boxes and fields are `#8089a0`.
 
-**Not in the app yet:** `src/cards.js` still has the older, stronger colours. [The cards spec](specs/01-cards.md) changes them. That file stays the only place in the code where card colours are written. If the household already uses printed cards in the older colours, reprint them at the same time and introduce them in a calm moment.
+`src/cards.js` is the only place in the code where card colours are written. If the household already uses printed cards in the older colours, reprint them and introduce them in a calm moment.
 
 ## Type
 

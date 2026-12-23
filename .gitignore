@@ -23,3 +23,5 @@ npm-debug.*
 *.wav
 *.mp3
 *.m4a
+# Working copies made by Claude Code.
+/.claude/worktrees/

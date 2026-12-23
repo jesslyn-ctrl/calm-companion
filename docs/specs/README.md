@@ -8,10 +8,10 @@ One file for each feature. Every spec has the same parts: why, what the caregive
 
 | Spec | Status | Needs first |
 |---|---|---|
-| [01. Cards](01-cards.md) | Started. The buttons show, but save nothing and use the old look | Nothing |
-| [02. Saving events](02-saving-events.md) | Not started | Nothing |
-| [03. Pain check](03-pain-check.md) | Designed | 01 and 02 |
-| [04. Recent and corrections](04-recent-and-corrections.md) | Designed | 02 |
+| [01. Cards](01-cards.md) | Built, except the calm mode button and the tabs. Not tried on a device yet | Nothing |
+| [02. Saving events](02-saving-events.md) | Built. Not tried on a device yet | Nothing |
+| [03. Pain check](03-pain-check.md) | Built. Not tried on a device yet | 01 and 02 |
+| [04. Recent and corrections](04-recent-and-corrections.md) | Started. Only "That was a mistake" works | 02 |
 | [05. Calm mode](05-calm-mode.md) | Designed | 02 |
 | [06. Episode tags](06-episode-tags.md) | Designed | 05 |
 | [07. Summary and demo data](07-summary.md) | Designed | 04 and 06 |

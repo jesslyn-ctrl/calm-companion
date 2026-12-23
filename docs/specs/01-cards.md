@@ -1,6 +1,6 @@
 # 01. Cards
 
-**Status:** Started. The buttons show, but save nothing and use the old look
+**Status:** Built, except the calm mode button and the tabs. Not tried on a device yet
 **Needs first:** Nothing
 
 ## Why
@@ -19,7 +19,8 @@ The person hands over a printed card. The caregiver taps the matching button in 
 - One tap saves. There is no confirmation step.
 - A second tap on the **same** card within 1.2 seconds is ignored. A different card is always saved.
 - "Saved" appears only after the database has really saved it.
-- Two columns under 600 wide, three from 600. The window's width decides.
+- Two columns under 600 wide, three from 600. The window's width decides. When the device's text is larger than 1.2 times normal, use one column fewer, so words are not broken.
+- The saved and not-saved messages stay in view when the cards scroll.
 - Tapping "Hurt" also opens the [pain check](03-pain-check.md).
 
 ## Data

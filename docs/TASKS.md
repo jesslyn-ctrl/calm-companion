@@ -18,6 +18,7 @@ Read AGENTS.md and everything in docs/. Look for contradictions, missing cases a
 ```
 
 ## 2. Save events
+**Done.** Kept here for reference.
 **Workflow:** Mobile (Mei)
 
 ```text
@@ -25,6 +26,7 @@ Read AGENTS.md, docs/PLAN.md, docs/ARCHITECTURE.md, docs/VISUAL_DESIGN.md, docs/
 ```
 
 ## 3. New look and pain check
+**Done.** Try it on a real phone and tablet.
 **Before you start:** if you already use printed cards, plan to replace them when this look goes live.
 **Workflow:** Mobile (Mei)
 
@@ -33,6 +35,7 @@ Read AGENTS.md, docs/PLAN.md, docs/ARCHITECTURE.md, docs/VISUAL_DESIGN.md, docs/
 ```
 
 ## 4. Recent and corrections
+**Partly done:** "That was a mistake" and the `correction` event work. The Recent screen is left.
 **Workflow:** Mobile (Mei)
 
 ```text

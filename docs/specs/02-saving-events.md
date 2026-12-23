@@ -1,6 +1,6 @@
 # 02. Saving events
 
-**Status:** Not started
+**Status:** Built. Not tried on a device yet
 **Needs first:** Nothing
 
 ## Why
@@ -41,7 +41,7 @@ The `events` and `settings` tables, triggers and upgrade steps in [ARCHITECTURE.
 1. Write `localTimestamp(date, offsetMinutes)` as a plain function.
 2. Add `src/db/open.js` with the numbered upgrade steps and triggers.
 3. Add `src/db/events.js`: `addEvent`, `listEvents({ from, to })`, `lastEvent`.
-4. Add `src/db/settings.js`.
+4. Add `src/db/settings.js`. The table exists; the code comes with calm mode, which uses it first.
 5. Connect the Cards screen.
 
 ## Tests
